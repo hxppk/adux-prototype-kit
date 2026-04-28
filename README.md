@@ -6,24 +6,32 @@ Ant Design 高保真原型生成约束包。
 
 ## 安装
 
-### 方式一：直接复制（推荐 MVP）
+在你的项目根目录执行：
 
 ```bash
-# 在你的项目中创建目录
-mkdir -p <项目>/.claude/skills/adux-prototype-kit
-mkdir -p <项目>/packages/generator
-
-# 复制 kit 文件
-cp SKILL.md <项目>/.claude/skills/adux-prototype-kit/
-cp -r templates/ <项目>/packages/generator/
-cp registry.json <项目>/packages/generator/
-cp -r scripts/ <项目>/packages/generator/
+# Git-first：直接从仓库拉取（无需 npm 发布）
+npx --yes adux-prototype-kit@github:<org>/adux-prototype-kit#v0.1.0-alpha.0 init
 ```
 
-### 方式二：npx（后续）
+将 kit 资产复制到 `<项目>/.claude/skills/adux-prototype-kit/`，包含：
+- `SKILL.md` — AI 入口指令
+- `templates/` — 页面模板（list/form/detail）
+- `registry.json` — 组件白名单 + Design Token 清单
+- `scripts/validate.mjs` — L4 验证脚本
+- `examples/` — Golden Briefs（验收用例）
+- `README.md` — 本文档
+
+### 选项
 
 ```bash
-npx @adux/prototype-kit init
+# 指定目标目录
+npx --yes adux-prototype-kit@github:<org>/adux-prototype-kit#v0.1.0-alpha.0 init --target ~/my-project
+
+# 覆盖已存在的 kit 目录
+npx --yes adux-prototype-kit@github:<org>/adux-prototype-kit#v0.1.0-alpha.0 init --force
+
+# 仅更新 kit 资产（不删除业务生成文件）
+npx --yes adux-prototype-kit@github:<org>/adux-prototype-kit#v0.1.0-alpha.0 init --update
 ```
 
 ## 使用
@@ -63,6 +71,8 @@ AI 会：
 
 ```bash
 node scripts/validate.mjs <文件路径>
+# 或指定模板类型
+node scripts/validate.mjs --type list|form|detail <文件路径>
 ```
 
 检查项：import 白名单、禁用原生标签、禁用 SVG、禁用 window.confirm/alert、硬编码颜色、硬编码间距、模板结构。
@@ -75,10 +85,12 @@ templates/            ← 页面模板（list/form/detail）
 registry.json         ← 组件白名单 + Design Token 清单
 scripts/validate.mjs  ← L4 验证脚本
 examples/             ← Golden Briefs（验收用例）
+bin/                  ← CLI 安装脚本
 PLAN.md               ← Phase 1 计划
 CHANGELOG.md          ← 版本记录
+package.json          ← 包元数据 + bin 入口
 ```
 
 ## 版本
 
-当前：`0.1.0-alpha.0`
+当前：`v0.1.0-alpha.0`
