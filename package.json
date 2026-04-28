@@ -1,0 +1,10 @@
+{
+  "name": "adux-prototype-kit",
+  "version": "0.1.0-alpha.0",
+  "private": true,
+  "description": "Ant Design 高保真原型生成约束包 — 模板 + 组件白名单 + 验证脚本",
+  "license": "MIT",
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  }
+}

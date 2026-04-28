@@ -1,0 +1,437 @@
+{
+  "source": "Ant Design 5.x 官方组件库",
+  "version": "5.22.0",
+  "rule": "AI 只能使用本清单中声明的组件和设计令牌，禁止自造或混用其他 UI 库",
+  "designTokens": {
+    "usage": "所有样式必须通过 theme.useToken() 获取，禁止硬编码 #xxx/rgb()/hsl()/px 值",
+    "colors": ["colorPrimary", "colorSuccess", "colorWarning", "colorError", "colorInfo", "colorText", "colorTextSecondary", "colorTextTertiary", "colorTextQuaternary", "colorBgContainer", "colorBgLayout", "colorBgElevated", "colorBorder", "colorFill", "colorFillSecondary", "colorFillTertiary", "colorBgMask"],
+    "spacing": {
+      "marginXXS": "4px", "marginXS": "8px", "marginSM": "12px", "margin": "16px", "marginMD": "20px", "marginLG": "24px", "marginXL": "32px", "marginXXL": "40px",
+      "paddingXXS": "4px", "paddingXS": "8px", "paddingSM": "12px", "padding": "16px", "paddingMD": "20px", "paddingLG": "24px", "paddingXL": "32px"
+    },
+    "radius": {"borderRadiusXS": "2px", "borderRadiusSM": "4px", "borderRadius": "6px", "borderRadiusLG": "8px"},
+    "shadows": {"boxShadow": "卡片阴影", "boxShadowSecondary": "轻微浮起", "boxShadowTertiary": "弹窗/下拉阴影"}
+  },
+  "components": {
+    "Layout": {
+      "import": "import { Layout } from 'antd'",
+      "sub": ["Header", "Sider", "Content", "Footer"],
+      "usage": "页面整体布局，根容器必须使用"
+    },
+    "Row": {
+      "import": "import { Row } from 'antd'",
+      "usage": "栅格行布局，配合 Col 使用"
+    },
+    "Col": {
+      "import": "import { Col } from 'antd'",
+      "usage": "栅格列布局"
+    },
+    "Space": {
+      "import": "import { Space } from 'antd'",
+      "usage": "间距容器，替代 margin/padding 手动控制间距"
+    },
+    "Flex": {
+      "import": "import { Flex } from 'antd'",
+      "usage": "Flex 布局容器（antd 5.x），简单 flex 排列"
+    },
+    "Divider": {
+      "import": "import { Divider } from 'antd'",
+      "usage": "分割线"
+    },
+    "Grid": {
+      "import": "import { Row, Col } from 'antd'",
+      "usage": "Grid = Row + Col 的组合"
+    },
+    "Button": {
+      "import": "import { Button } from 'antd'",
+      "props": {
+        "type": "primary | default | dashed | text | link",
+        "size": "large | middle | small",
+        "danger": "boolean",
+        "loading": "boolean",
+        "disabled": "boolean",
+        "icon": "ReactNode",
+        "block": "boolean",
+        "htmlType": "button | submit | reset"
+      }
+    },
+    "Input": {
+      "import": "import { Input } from 'antd'",
+      "sub": ["Search", "TextArea", "Password", "Number"],
+      "props": {
+        "placeholder": "string",
+        "allowClear": "boolean",
+        "disabled": "boolean",
+        "maxLength": "number",
+        "prefix": "ReactNode",
+        "suffix": "ReactNode",
+        "addonBefore": "ReactNode",
+        "addonAfter": "ReactNode"
+      }
+    },
+    "InputNumber": {
+      "import": "import { InputNumber } from 'antd'",
+      "props": {
+        "min": "number",
+        "max": "number",
+        "step": "number",
+        "precision": "number",
+        "placeholder": "string",
+        "disabled": "boolean",
+        "controls": "boolean"
+      }
+    },
+    "Select": {
+      "import": "import { Select } from 'antd'",
+      "props": {
+        "mode": "multiple | tags",
+        "placeholder": "string",
+        "allowClear": "boolean",
+        "showSearch": "boolean",
+        "disabled": "boolean",
+        "options": "Array<{label, value}>",
+        "filterOption": "boolean | function"
+      }
+    },
+    "DatePicker": {
+      "import": "import { DatePicker } from 'antd'",
+      "sub": ["RangePicker"],
+      "props": {
+        "format": "string",
+        "placeholder": "string",
+        "disabledDate": "function",
+        "showTime": "boolean",
+        "picker": "date | week | month | quarter | year"
+      }
+    },
+    "Switch": {
+      "import": "import { Switch } from 'antd'",
+      "props": {
+        "checked": "boolean",
+        "disabled": "boolean",
+        "checkedChildren": "ReactNode",
+        "unCheckedChildren": "ReactNode"
+      }
+    },
+    "Checkbox": {
+      "import": "import { Checkbox } from 'antd'",
+      "sub": ["Group"],
+      "props": {
+        "checked": "boolean",
+        "disabled": "boolean"
+      }
+    },
+    "Radio": {
+      "import": "import { Radio } from 'antd'",
+      "sub": ["Group", "Button"],
+      "props": {
+        "value": "any",
+        "disabled": "boolean"
+      }
+    },
+    "Form": {
+      "import": "import { Form } from 'antd'",
+      "sub": ["Item", "List", "useForm"],
+      "props": {
+        "form": "FormInstance",
+        "layout": "horizontal | vertical | inline",
+        "labelCol": "object",
+        "wrapperCol": "object",
+        "initialValues": "object",
+        "onFinish": "function",
+        "autoComplete": "string"
+      },
+      "rule": "所有表单必须用 Form + Form.Item 包裹，校验必须用 rules 属性"
+    },
+    "Table": {
+      "import": "import { Table } from 'antd'",
+      "props": {
+        "rowKey": "string | function",
+        "columns": "TableColumnsType[]",
+        "dataSource": "array",
+        "loading": "boolean",
+        "pagination": "object | false",
+        "onChange": "function",
+        "scroll": "{ x, y }",
+        "size": "large | middle | small",
+        "bordered": "boolean"
+      },
+      "rule": "结构化数据列表必须用 Table，禁止用 div + map 模拟"
+    },
+    "Card": {
+      "import": "import { Card } from 'antd'",
+      "props": {
+        "title": "ReactNode",
+        "extra": "ReactNode",
+        "bordered": "boolean",
+        "hoverable": "boolean",
+        "loading": "boolean",
+        "size": "default | small"
+      }
+    },
+    "List": {
+      "import": "import { List } from 'antd'",
+      "sub": ["Item"],
+      "props": {
+        "dataSource": "array",
+        "renderItem": "function",
+        "header": "ReactNode",
+        "footer": "ReactNode",
+        "size": "default | small | large",
+        "bordered": "boolean"
+      },
+      "rule": "简单条目列表用 List，多列结构化数据用 Table"
+    },
+    "Descriptions": {
+      "import": "import { Descriptions } from 'antd'",
+      "sub": ["Item"],
+      "props": {
+        "bordered": "boolean",
+        "column": "number | object",
+        "layout": "horizontal | vertical",
+        "size": "default | middle | small",
+        "title": "ReactNode"
+      },
+      "rule": "详情页键值对展示必须用 Descriptions，禁止用 div 模拟"
+    },
+    "Tag": {
+      "import": "import { Tag } from 'antd'",
+      "props": {
+        "color": "string",
+        "closable": "boolean",
+        "icon": "ReactNode"
+      }
+    },
+    "Badge": {
+      "import": "import { Badge } from 'antd'",
+      "props": {
+        "count": "number | ReactNode",
+        "status": "success | processing | default | error | warning",
+        "text": "ReactNode"
+      }
+    },
+    "Typography": {
+      "import": "import { Typography } from 'antd'",
+      "sub": ["Title", "Text", "Paragraph", "Link"],
+      "props": {
+        "level": "1 | 2 | 3 | 4 | 5",
+        "type": "secondary | success | warning | danger",
+        "copyable": "boolean",
+        "ellipsis": "boolean | object",
+        "disabled": "boolean"
+      }
+    },
+    "Tooltip": {
+      "import": "import { Tooltip } from 'antd'",
+      "props": {
+        "title": "ReactNode",
+        "placement": "top | bottom | left | right | ...",
+        "color": "string"
+      }
+    },
+    "Popover": {
+      "import": "import { Popover } from 'antd'",
+      "props": {
+        "title": "ReactNode",
+        "content": "ReactNode",
+        "trigger": "hover | focus | click",
+        "placement": "top | bottom | left | right | ..."
+      }
+    },
+    "Popconfirm": {
+      "import": "import { Popconfirm } from 'antd'",
+      "props": {
+        "title": "ReactNode",
+        "okText": "string",
+        "cancelText": "string",
+        "onConfirm": "function",
+        "okButtonProps": "object"
+      },
+      "rule": "轻量操作确认用 Popconfirm，重量级用 Modal.confirm"
+    },
+    "message": {
+      "import": "import { message } from 'antd'",
+      "methods": ["success", "error", "warning", "info", "loading"],
+      "rule": "操作成功/失败提示必须用 message，禁止手写 toast"
+    },
+    "notification": {
+      "import": "import { notification } from 'antd'",
+      "methods": ["success", "error", "warning", "info"],
+      "rule": "需要用户注意的长消息用 notification"
+    },
+    "Modal": {
+      "import": "import { Modal } from 'antd'",
+      "sub": ["confirm", "info", "success", "error", "warning"],
+      "props": {
+        "title": "ReactNode",
+        "open": "boolean",
+        "onOk": "function",
+        "onCancel": "function",
+        "okText": "string",
+        "cancelText": "string",
+        "confirmLoading": "boolean",
+        "destroyOnClose": "boolean",
+        "width": "string | number"
+      },
+      "rule": "对话框必须用 Modal，禁止手写 div 遮罩层"
+    },
+    "Drawer": {
+      "import": "import { Drawer } from 'antd'",
+      "props": {
+        "title": "ReactNode",
+        "open": "boolean",
+        "onClose": "function",
+        "placement": "left | right | top | bottom",
+        "width": "string | number",
+        "destroyOnClose": "boolean"
+      },
+      "rule": "侧边滑出面板用 Drawer（适合表单/详情）"
+    },
+    "Spin": {
+      "import": "import { Spin } from 'antd'",
+      "props": {
+        "spinning": "boolean",
+        "size": "small | default | large",
+        "tip": "string"
+      },
+      "rule": "加载中状态必须用 Spin，禁止手写 loading 动画"
+    },
+    "Progress": {
+      "import": "import { Progress } from 'antd'",
+      "props": {
+        "percent": "number",
+        "status": "normal | active | success | exception",
+        "type": "line | circle | dashboard"
+      }
+    },
+    "Result": {
+      "import": "import { Result } from 'antd'",
+      "props": {
+        "status": "success | error | info | warning | 404 | 403 | 500",
+        "title": "ReactNode",
+        "subTitle": "ReactNode",
+        "extra": "ReactNode"
+      },
+      "rule": "流程完成/空状态/错误页必须用 Result"
+    },
+    "Menu": {
+      "import": "import { Menu } from 'antd'",
+      "props": {
+        "mode": "vertical | horizontal | inline",
+        "items": "array",
+        "selectedKeys": "string[]",
+        "openKeys": "string[]",
+        "theme": "light | dark"
+      }
+    },
+    "Breadcrumb": {
+      "import": "import { Breadcrumb } from 'antd'",
+      "props": {
+        "items": "Array<{title, href?}>",
+        "separator": "ReactNode"
+      }
+    },
+    "Tabs": {
+      "import": "import { Tabs } from 'antd'",
+      "props": {
+        "items": "Array<{key, label, children}>",
+        "activeKey": "string",
+        "onChange": "function",
+        "type": "line | card | editable-card"
+      }
+    },
+    "Pagination": {
+      "import": "import { Pagination } from 'antd'",
+      "props": {
+        "current": "number",
+        "pageSize": "number",
+        "total": "number",
+        "showSizeChanger": "boolean",
+        "showTotal": "function",
+        "onChange": "function"
+      }
+    },
+    "Steps": {
+      "import": "import { Steps } from 'antd'",
+      "props": {
+        "current": "number",
+        "status": "wait | process | finish | error",
+        "direction": "horizontal | vertical",
+        "items": "array"
+      }
+    },
+    "Upload": {
+      "import": "import { Upload } from 'antd'",
+      "props": {
+        "action": "string",
+        "headers": "object",
+        "accept": "string",
+        "multiple": "boolean",
+        "maxCount": "number",
+        "listType": "text | picture | picture-card",
+        "beforeUpload": "function",
+        "onChange": "function"
+      }
+    },
+    "Collapse": {
+      "import": "import { Collapse } from 'antd'",
+      "props": {
+        "items": "Array<{key, label, children}>",
+        "accordion": "boolean",
+        "defaultActiveKey": "string[]"
+      }
+    },
+    "Tree": {
+      "import": "import { Tree } from 'antd'",
+      "props": {
+        "treeData": "array",
+        "checkable": "boolean",
+        "selectable": "boolean",
+        "checkedKeys": "string[]",
+        "onCheck": "function"
+      }
+    },
+    "Avatar": {
+      "import": "import { Avatar } from 'antd'",
+      "props": {
+        "src": "string",
+        "size": "number | large | small | default",
+        "shape": "circle | square"
+      }
+    },
+    "Empty": {
+      "import": "import { Empty } from 'antd'",
+      "props": {
+        "description": "ReactNode",
+        "image": "ReactNode"
+      }
+    },
+    "theme": {
+      "import": "import { theme } from 'antd'",
+      "methods": ["useToken"],
+      "rule": "所有颜色/间距/圆角必须通过 theme.useToken() 获取，禁止硬编码"
+    },
+    "ConfigProvider": {
+      "import": "import { ConfigProvider } from 'antd'",
+      "props": {
+        "theme": "{ token, components, algorithm }",
+        "locale": "object"
+      },
+      "rule": "全局主题配置必须通过 ConfigProvider"
+    }
+  },
+  "icons": {
+    "source": "@ant-design/icons",
+    "rule": "图标必须从 @ant-design/icons 引入，禁止手写 SVG 替代常见图标",
+    "common": [
+      "PlusOutlined", "MinusOutlined", "EditOutlined", "DeleteOutlined",
+      "SearchOutlined", "ReloadOutlined", "ArrowLeftOutlined", "ArrowRightOutlined",
+      "CheckOutlined", "CloseOutlined", "UpOutlined", "DownOutlined",
+      "LeftOutlined", "RightOutlined", "SettingOutlined", "UserOutlined",
+      "HomeOutlined", "MenuOutlined", "AppstoreOutlined", "FileOutlined",
+      "FolderOutlined", "DownloadOutlined", "UploadOutlined", "CopyOutlined",
+      "EyeOutlined", "EyeInvisibleOutlined", "LockOutlined", "UnlockOutlined",
+      "FilterOutlined", "SortAscendingOutlined", "SortDescendingOutlined"
+    ]
+  }
+}
