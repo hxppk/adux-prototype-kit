@@ -10,7 +10,7 @@ Ant Design 高保真原型生成约束包。
 
 ```bash
 # Git-first：直接从仓库拉取（无需 npm 发布）
-npx --yes adux-prototype-kit@github:<org>/adux-prototype-kit#v0.1.0-alpha.0 init
+npx --yes adux-prototype-kit@github:hxppk/adux-prototype-kit#v0.1.0-alpha.0 init
 ```
 
 将 kit 资产复制到 `<项目>/.claude/skills/adux-prototype-kit/`，包含：
@@ -25,13 +25,13 @@ npx --yes adux-prototype-kit@github:<org>/adux-prototype-kit#v0.1.0-alpha.0 init
 
 ```bash
 # 指定目标目录
-npx --yes adux-prototype-kit@github:<org>/adux-prototype-kit#v0.1.0-alpha.0 init --target ~/my-project
+npx --yes adux-prototype-kit@github:hxppk/adux-prototype-kit#v0.1.0-alpha.0 init --target ~/my-project
 
 # 覆盖已存在的 kit 目录
-npx --yes adux-prototype-kit@github:<org>/adux-prototype-kit#v0.1.0-alpha.0 init --force
+npx --yes adux-prototype-kit@github:hxppk/adux-prototype-kit#v0.1.0-alpha.0 init --force
 
 # 仅更新 kit 资产（不删除业务生成文件）
-npx --yes adux-prototype-kit@github:<org>/adux-prototype-kit#v0.1.0-alpha.0 init --update
+npx --yes adux-prototype-kit@github:hxppk/adux-prototype-kit#v0.1.0-alpha.0 init --update
 ```
 
 ## 使用
