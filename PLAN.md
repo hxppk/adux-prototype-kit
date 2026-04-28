@@ -87,14 +87,15 @@ SKILL.md / registry.json / templates/ 是**设计资产源码**，走 Git PR：
 
 | 检查项 | 方法 | 说明 |
 |--------|------|------|
-| import 白名单 | 正则扫描 | 只允许 antd / @ant-design/icons / react / react-router-dom |
+| import 白名单 | 解析 import 语句 | 只允许 antd / @ant-design/icons / react / react-router-dom / dayjs |
+| 组件白名单 | 解析 `import { ... } from 'antd'` | 逐项比对 registry.json 的 components 清单 |
+| 图标白名单 | 解析 `import { ... } from '@ant-design/icons'` | 比对 registry.json 的 icons.common 清单 |
 | 禁用原生标签 | 正则扫描 | 禁止 `<button>` `<input>` `<select>` `<textarea>` 裸 HTML |
 | 禁用手写 SVG | 正则扫描 | 禁止 `<svg>` 标签和 SVG import |
 | 禁用 window.confirm/alert | 正则扫描 | 必须用 antd message/Modal/Popconfirm |
 | 硬编码颜色 | 正则扫描 | 禁止 `#xxx` / `rgb()` / `hsl()`（token 除外） |
-| 硬编码间距 | 正则扫描 | 禁止 style 中裸 px 值（布局级例外如 minHeight: 100vh） |
-| 模板结构要求 | 正则扫描 | 列表页必须有 Table、表单页必须有 Form、详情页必须有 Descriptions |
-| TypeScript 编译 | `tsc --noEmit` | 类型必须通过 |
+| 硬编码间距 | 解析 style 属性 | 禁止裸 px 值（布局级例外如 minHeight: 100vh，8px 网格值放行） |
+| 模板结构检查 | 按 --type 参数 / @adux-template 注释 | 列表页必须有 Table、表单页必须有 Form+Form.Item、详情页必须有 Descriptions |
 
 **不检查**：业务美学、PRD 完整性、截图质量、交互合理性。
 

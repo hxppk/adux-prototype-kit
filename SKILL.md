@@ -37,17 +37,22 @@ trigger: 生成页面、前端组件、antd、UI界面、列表页、表单页�
 
 ---
 
-## AI 填写区规则
+## AI_SLOT 规则
 
-每个模板用 `/* AI 填写区 */` 标记了**可修改范围**：
+每个模板用 `/* AI_SLOT_XXX */` 标记了可修改范围。**只改 slot 内的代码，不改骨架。**
 
-| 模板 | AI 可修改的内容 | AI 不可修改的内容 |
-|------|--------------|----------------|
-| 列表页 | DataType、columns、LAYOUT 常量、API 调用、SearchForm 字段 | Layout 骨架、token 使用方式 |
-| 表单页 | FormValues、initialValues、LAYOUT 常量、Form.Item 列表、API 调用 | Layout 骨架、Form 包裹方式 |
-| 详情页 | DataType、Descriptions.Item 列表、API 调用 | Layout 骨架、Descriptions 包裹方式 |
+| 模板 | Slot 标记 | AI 可改内容 | AI 不可改内容 |
+|------|----------|------------|-------------|
+| 列表页 | `AI_SLOT_CONFIG` | 页面标题、DataType、LAYOUT 常量、API_BASE | Layout 骨架、token 用法 |
+| 列表页 | `AI_SLOT_API` | fetchData / handleDelete 实现 | load 函数、分页逻辑 |
+| 列表页 | `AI_SLOT_COLUMNS` | Table columns 定义 | Table 组件本身、pagination |
+| 列表页 | `AI_SLOT_SEARCH` | SearchForm 字段和逻辑 | SearchForm 在页面中的位置 |
+| 表单页 | `AI_SLOT_CONFIG` | 页面标题、FormValues、initialValues、LAYOUT、API | Layout 骨架、Form 包裹方式 |
+| 表单页 | `AI_SLOT_FIELDS` | Form.Item 列表（字段+rules+组件） | Form 的 layout/labelCol/wrapperCol |
+| 详情页 | `AI_SLOT_CONFIG` | 页面标题、DataType、API_BASE | Layout 骨架、token 用法 |
+| 详情页 | `AI_SLOT_ITEMS` | Descriptions.Item 列表 | Descriptions 的 bordered/column 配置 |
 
-**原则**：改内容（数据 + 字段 + API），不改骨架（布局 + 组件嵌套 + token）。
+**原则**：改 slot（业务数据 + 字段 + API），不改骨架（布局 + 组件嵌套 + token）。
 
 ---
 
@@ -111,6 +116,8 @@ trigger: 生成页面、前端组件、antd、UI界面、列表页、表单页�
 
 ```bash
 node scripts/validate.mjs <文件路径>
+# 或指定模板类型（当文件不在 templates/ 目录下时）
+node scripts/validate.mjs --type list|form|detail <文件路径>
 ```
 
 未通过（exit code ≠ 0）则修复后重新验证。**不要跳过验证。**

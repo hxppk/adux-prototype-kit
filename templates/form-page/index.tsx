@@ -22,20 +22,24 @@ const { Content } = Layout;
 const { TextArea } = Input;
 
 /* ================================================================
- * 表单页模板
+ * @adux-template: form-page
  *
- * 来源: 基于 Ant Design 5.x 官方 Form 组件最佳实践
+ * 来源: Ant Design 5.x Form 组件最佳实践
  * 适用: 新建/编辑表单页、配置页
  *
- * ⚠️ AI 注意:
- *   - 禁止修改布局骨架
- *   - 表单字段只在下方的「AI 填写区」添加/修改
- *   - 所有校验规则必须使用 Form.Item rules，禁止手写校验
+ * AI_SLOT 标记:
+ *   AI_SLOT_CONFIG   — 页面元信息、FormValues、initialValues、LAYOUT、API
+ *   AI_SLOT_FIELDS   — Form.Item 列表（在 Form 内）
+ *
+ * 禁止修改:
+ *   - 布局骨架（Layout > Content > Breadcrumb > Flex > Card > Form）
+ *   - Form 包裹方式（form、layout、labelCol、wrapperCol）
+ *   - token 使用方式
  * ================================================================ */
 
-/* ====================== AI 填写区 ====================== */
+/* ================== AI_SLOT_CONFIG ====================== */
 
-// 1. 页面元信息
+// 页面元信息
 const PAGE_TITLE = "新建数据";
 const PAGE_TITLE_EDIT = "编辑数据";
 const BREADCRUMB_ITEMS = [
@@ -44,7 +48,7 @@ const BREADCRUMB_ITEMS = [
   { title: "新建" },
 ];
 
-// 2. 表单值类型定义（根据业务修改）
+// 表单值类型定义
 interface FormValues {
   name: string;
   code: string;
@@ -55,23 +59,22 @@ interface FormValues {
   enabled: boolean;
 }
 
-// 3. 表单初始值（编辑模式时从后端获取）
+// 初始值
 const initialValues: Partial<FormValues> = {
   status: "active",
   sort: 0,
   enabled: true,
 };
 
-// 4. 布局常量
+// 布局常量
 const LAYOUT = {
   formMaxWidth: 720,
 };
 
-// 5. API 接口
+// API 接口
 const API_BASE = "/api/data";
 
 async function submitForm(values: FormValues, editId?: string) {
-  // AI: 替换为实际的 API 调用
   const url = editId ? `${API_BASE}/${editId}` : API_BASE;
   const method = editId ? "PUT" : "POST";
   const res = await fetch(url, {
@@ -82,7 +85,7 @@ async function submitForm(values: FormValues, editId?: string) {
   return res.json();
 }
 
-/* =================== AI 填写区结束 ==================== */
+/* ================ AI_SLOT_CONFIG END ==================== */
 
 interface FormPageProps {
   /** 编辑模式：传入记录 ID */
@@ -160,7 +163,7 @@ export default function FormPage({ editId, onBack }: FormPageProps) {
             onFinish={onFinish}
             autoComplete="off"
           >
-            {/* ====== AI: 在此区域添加/修改表单项 ====== */}
+            {/* ================== AI_SLOT_FIELDS ====================== */}
 
             <Form.Item
               label="名称"
@@ -235,7 +238,9 @@ export default function FormPage({ editId, onBack }: FormPageProps) {
               <Switch />
             </Form.Item>
 
-            {/* ====== 表单操作栏 ====== */}
+            {/* ================ AI_SLOT_FIELDS END ==================== */}
+
+            {/* 表单操作栏 */}
             <Form.Item wrapperCol={{ offset: 5 }}>
               <Space>
                 <Button type="primary" htmlType="submit" loading={submitting}>

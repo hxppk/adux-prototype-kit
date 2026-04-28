@@ -12,8 +12,23 @@
 
 ## 数据字段
 
-同用户管理列表页。
+| 字段名 | 类型 | 说明 |
+|--------|------|------|
+| id | string | 用户 ID |
+| name | string | 姓名 |
+| email | string | 邮箱 |
+| role | "admin" \| "editor" \| "viewer" | 角色 |
+| status | "active" \| "inactive" | 状态 |
+| description | string | 描述 |
+| createdBy | string | 创建人 |
+| createdAt | string | 创建时间 (YYYY-MM-DD HH:mm:ss) |
+| updatedAt | string | 更新时间 (YYYY-MM-DD HH:mm:ss) |
 
 ## 期望
 
-基于 `templates/detail-page/index.tsx` 模板生成。只修改 DataType、Descriptions.Item 列表、API 调用，不修改布局骨架。
+基于 `templates/detail-page/index.tsx` 模板生成。只修改 AI_SLOT_CONFIG（DataType、API）和 AI_SLOT_ITEMS（Descriptions.Item 列表），不修改布局骨架。
+
+## 验收
+- [ ] 通过 `node scripts/validate.mjs --type detail <输出文件>`
+- [ ] 所有字段都有 Descriptions.Item
+- [ ] 加载中显示 Spin

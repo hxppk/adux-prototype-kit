@@ -31,20 +31,25 @@ const { Content } = Layout;
 const { RangePicker } = DatePicker;
 
 /* ================================================================
- * 列表页模板
+ * @adux-template: list-page
  *
- * 来源: 基于 Ant Design 5.x 官方组件 + Ant Design Pro 页面结构提炼
+ * 来源: Ant Design 5.x + Ant Design Pro 页面结构提炼
  * 适用: 后台 CRUD 列表页、数据管理页、搜索结果页
  *
- * ⚠️ AI 注意:
- *   - 此模板结构为 Ant Design 标准最佳实践，禁止修改布局骨架
- *   - 只允许填写下方标记的「AI 填写区」
- *   - 所有样式必须通过 theme.useToken() 获取，禁止硬编码颜色/间距
+ * AI_SLOT 标记（AI 只修改这些标记范围内的内容）:
+ *   AI_SLOT_CONFIG  — 页面元信息、DataType、LAYOUT 常量、API_BASE
+ *   AI_SLOT_API     — fetchData / handleDelete 实现
+ *   AI_SLOT_COLUMNS — Table columns 配置（在 ListPage 组件内）
+ *   AI_SLOT_SEARCH  — SearchForm 字段和逻辑
+ *
+ * 禁止修改:
+ *   - 布局骨架（Layout > Content > Breadcrumb > Flex > SearchForm > Table）
+ *   - token 使用方式（theme.useToken()）
  * ================================================================ */
 
-/* ====================== AI 填写区 ====================== */
+/* ================== AI_SLOT_CONFIG ====================== */
 
-// 1. 页面元信息
+// 页面元信息
 const PAGE_TITLE = "数据列表";
 const PAGE_DESCRIPTION = "管理和查看所有数据记录";
 const BREADCRUMB_ITEMS = [
@@ -53,7 +58,7 @@ const BREADCRUMB_ITEMS = [
   { title: "列表" },
 ];
 
-// 2. 数据类型定义（根据业务修改）
+// 数据类型定义
 interface DataType {
   id: string;
   name: string;
@@ -63,24 +68,17 @@ interface DataType {
   updatedAt: string;
 }
 
-// 3. 布局常量（替代硬编码尺寸）
+// 布局常量
 const LAYOUT = {
   searchInputWidth: 240,
   selectWidth: 160,
   searchFormMaxWidth: "100%",
 };
 
-// 4. API 接口（根据实际后端修改）
+// API 基础路径
 const API_BASE = "/api/data";
 
-async function fetchData(params: Record<string, any>) {
-  // AI: 替换为实际的 API 调用
-  const query = new URLSearchParams(params).toString();
-  const res = await fetch(`${API_BASE}?${query}`);
-  return res.json();
-}
-
-/* =================== AI 填写区结束 ==================== */
+/* ================ AI_SLOT_CONFIG END ==================== */
 
 export default function ListPage() {
   const { token } = theme.useToken();
@@ -116,15 +114,27 @@ export default function ListPage() {
     load();
   }, []);
 
-  // 删除
+  /* ================== AI_SLOT_API ======================= */
+
+  // 数据获取
+  const fetchData = async (params: Record<string, any>) => {
+    const query = new URLSearchParams(params).toString();
+    const res = await fetch(`${API_BASE}?${query}`);
+    return res.json();
+  };
+
+  // 删除操作
   const handleDelete = async (id: string) => {
-    // AI: 替换为实际的删除 API
     await fetch(`${API_BASE}/${id}`, { method: "DELETE" });
     message.success("删除成功");
     load();
   };
 
-  // 表格列配置（放在组件内以访问 handleDelete）
+  /* ================ AI_SLOT_API END ===================== */
+
+  /* ================== AI_SLOT_COLUMNS =================== */
+
+  // 表格列配置
   const columns: TableColumnsType<DataType> = [
     {
       title: "名称",
@@ -195,6 +205,8 @@ export default function ListPage() {
       ),
     },
   ];
+
+  /* ================ AI_SLOT_COLUMNS END ================== */
 
   // 表格变化
   const onTableChange: TableProps<DataType>["onChange"] = (
@@ -285,9 +297,7 @@ export default function ListPage() {
   );
 }
 
-/* ================================================================
- * 搜索表单组件
- * ================================================================ */
+/* ================== AI_SLOT_SEARCH ====================== */
 
 interface SearchFormProps {
   onSearch: (values: Record<string, any>) => void;
@@ -354,3 +364,5 @@ function SearchForm({ onSearch }: SearchFormProps) {
     </Card>
   );
 }
+
+/* ================ AI_SLOT_SEARCH END ==================== */

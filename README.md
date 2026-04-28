@@ -9,9 +9,13 @@ Ant Design 高保真原型生成约束包。
 ### 方式一：直接复制（推荐 MVP）
 
 ```bash
-# 把 kit 复制到你的项目
+# 在你的项目中创建目录
+mkdir -p <项目>/.claude/skills/adux-prototype-kit
+mkdir -p <项目>/packages/generator
+
+# 复制 kit 文件
 cp SKILL.md <项目>/.claude/skills/adux-prototype-kit/
-cp -r templates/ <项目>/packages/generator/templates/
+cp -r templates/ <项目>/packages/generator/
 cp registry.json <项目>/packages/generator/
 cp -r scripts/ <项目>/packages/generator/
 ```
@@ -45,7 +49,12 @@ AI 会：
 1. 修改 SKILL.md 的规则、registry.json 的白名单、templates/ 的模板
 2. 用 `examples/` 下的 3 个 golden briefs 跑一遍生成
 3. 人工验收截图 + 代码
-4. 跑验证脚本：`node scripts/validate.mjs templates/*/index.tsx`
+4. 跑验证脚本（每个文件单独跑）：
+   ```bash
+   node scripts/validate.mjs templates/list-page/index.tsx
+   node scripts/validate.mjs templates/form-page/index.tsx
+   node scripts/validate.mjs templates/detail-page/index.tsx
+   ```
 5. semver 发版 + 更新 CHANGELOG
 
 ## 验证脚本

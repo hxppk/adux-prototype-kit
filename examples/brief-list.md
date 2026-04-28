@@ -27,4 +27,10 @@
 
 ## 期望
 
-基于 `templates/list-page/index.tsx` 模板生成。只修改 DataType、columns、SearchForm 字段、API 调用，不修改布局骨架。
+基于 `templates/list-page/index.tsx` 模板生成。只修改 AI_SLOT_CONFIG（DataType、LAYOUT、API_BASE）、AI_SLOT_API（fetchData/handleDelete）、AI_SLOT_COLUMNS（columns 定义）、AI_SLOT_SEARCH（SearchForm 字段），不修改布局骨架。
+
+## 验收
+- [ ] 通过 `node scripts/validate.mjs --type list <输出文件>`
+- [ ] columns 包含姓名、邮箱、角色、状态、创建时间
+- [ ] SearchForm 包含姓名搜索、角色筛选、状态筛选、日期范围
+- [ ] 操作列有编辑和删除按钮

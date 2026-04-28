@@ -17,17 +17,21 @@ import { ArrowLeftOutlined, EditOutlined } from "@ant-design/icons";
 const { Content } = Layout;
 
 /* ================================================================
- * 详情页模板
+ * @adux-template: detail-page
  *
- * 来源: 基于 Ant Design 5.x Descriptions 组件最佳实践
+ * 来源: Ant Design 5.x Descriptions 组件最佳实践
  * 适用: 单条数据详情展示、用户资料页、订单详情页
  *
- * ⚠️ AI 注意:
- *   - 详情页必须使用 Descriptions 组件，禁止用 div 模拟键值对
- *   - 禁止修改布局骨架
+ * AI_SLOT 标记:
+ *   AI_SLOT_CONFIG — 页面元信息、DataType、API_BASE
+ *   AI_SLOT_ITEMS  — Descriptions.Item 列表
+ *
+ * 禁止修改:
+ *   - 布局骨架（Layout > Content > Breadcrumb > Flex > Card > Descriptions）
+ *   - token 使用方式
  * ================================================================ */
 
-/* ====================== AI 填写区 ====================== */
+/* ================== AI_SLOT_CONFIG ====================== */
 
 const PAGE_TITLE = "数据详情";
 const BREADCRUMB_ITEMS = [
@@ -36,7 +40,7 @@ const BREADCRUMB_ITEMS = [
   { title: "详情" },
 ];
 
-// 数据类型定义（与列表页保持一致）
+// 数据类型定义
 interface DataType {
   id: string;
   name: string;
@@ -52,7 +56,7 @@ interface DataType {
 
 const API_BASE = "/api/data";
 
-/* =================== AI 填写区结束 ==================== */
+/* ================ AI_SLOT_CONFIG END ==================== */
 
 interface DetailPageProps {
   /** 记录 ID */
@@ -134,7 +138,7 @@ export default function DetailPage({ id, onBack, onEdit }: DetailPageProps) {
               bordered
               column={{ xs: 1, sm: 1, md: 2, lg: 2, xl: 3, xxl: 3 }}
             >
-              {/* ====== AI: 在此区域添加/修改字段 ====== */}
+              {/* ================== AI_SLOT_ITEMS ======================= */}
               <Descriptions.Item label="ID">{data.id}</Descriptions.Item>
               <Descriptions.Item label="名称">{data.name}</Descriptions.Item>
               <Descriptions.Item label="编码">{data.code}</Descriptions.Item>
@@ -151,6 +155,7 @@ export default function DetailPage({ id, onBack, onEdit }: DetailPageProps) {
               <Descriptions.Item label="创建人">{data.createdBy}</Descriptions.Item>
               <Descriptions.Item label="创建时间">{data.createdAt}</Descriptions.Item>
               <Descriptions.Item label="更新时间">{data.updatedAt}</Descriptions.Item>
+              {/* ================ AI_SLOT_ITEMS END ====================== */}
             </Descriptions>
           ) : (
             <Typography.Text type="secondary">数据不存在</Typography.Text>
